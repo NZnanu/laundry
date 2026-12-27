@@ -40,39 +40,22 @@ public class LoginFrame extends JFrame {
         add(panelTombol, BorderLayout.SOUTH);
     }
 
-private void prosesLogin() {
-
-    User user = User.login(
-        txtEmail.getText(),
-        new String(txtPass.getPassword())
-    );
-
-    if (user != null) {
-
-        JOptionPane.showMessageDialog(
-            this,
-            "Login Berhasil!\n" + user.getInfoAkses()
-        );
-
-        if (user instanceof Admin) {
-
+    private void prosesLogin() {
+        User user = User.login(txtEmail.getText(), new String(txtPass.getPassword()));
+        if (user != null) {
+            JOptionPane.showMessageDialog(this, "Login Berhasil!\n" + user.getInfoAkses());
             dispose();
-
-            new AdminFrame((Admin) user).setVisible(true);
-
+            if (user instanceof Admin) {
+                new AdminFrame((Admin) user).setVisible(true);
+            } else if (user instanceof Kasir) {
+                new KasirFrame((Kasir) user).setVisible(true);
+            } else {
+                new PelangganFrame((Pelanggan) user).setVisible(true);
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Email atau password salah!", "Gagal", JOptionPane.ERROR_MESSAGE);
         }
-
-    } else {
-
-        JOptionPane.showMessageDialog(
-            this,
-            "Email atau password salah!",
-            "Gagal",
-            JOptionPane.ERROR_MESSAGE
-        );
-
     }
-}
 
     private void bukaDialogDaftar() {
         JTextField fNama = new JTextField(), fEmail = new JTextField(), fHp = new JTextField(), fAlamat = new JTextField();
